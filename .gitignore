@@ -1,0 +1,18 @@
+# Runtime Linux lab state is NOT reproduced by Git; document ownership/IDs separately.
+/lab/*
+!/lab/.gitkeep
+
+# Keep evidence locally until it has been reviewed for sensitive information.
+/evidence/*
+!/evidence/README.md
+!/evidence/screenshots/
+/evidence/screenshots/*
+!/evidence/screenshots/.gitkeep
+
+.env
+.env.*
+*.pem
+*.key
+*.swp
+*~
+.DS_Store

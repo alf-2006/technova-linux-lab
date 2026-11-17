@@ -1,0 +1,47 @@
+name: TechNova Linux Lab
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-tests:
+    name: Bash syntax and static tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes shellcheck
+      - name: Run non-mutating test suite
+        run: bash tests/run-tests.sh
+
+  integration-tests:
+    name: Ubuntu identities, permissions and archive restore
+    runs-on: ubuntu-24.04
+    needs: static-tests
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install lab test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes shellcheck passwd util-linux
+      - name: Run root integration in this disposable Ubuntu runner only
+        run: |
+          # Avoid private runner home permissions blocking employee identities.
+          sudo mkdir -p /workspaces/technova-linux-lab
+          sudo cp -a "$GITHUB_WORKSPACE/." /workspaces/technova-linux-lab/
+          sudo chmod 755 /workspaces /workspaces/technova-linux-lab
+          sudo bash /workspaces/technova-linux-lab/tests/run-tests.sh --integration

@@ -1,417 +1,108 @@
-# دليل مشروع TechNova Linux Lab
+# دليل التشغيل والمناقشة — TechNova
 
-## الغرض من الدليل
+ابدأ ببيئة Ubuntu تجريبية، من جذر المشروع، وبعد مراجعة الكود. تشغيل السكربتات ذات `sudo` ينشئ حسابات تدريب فعلية ويغيّر صلاحيات ملفات `lab/`. الحسابات مقفولة لكلمات المرور وليس لها sudo. لا تختبر على ملفات شخصية أو جهاز إنتاج.
 
-الدليل ده بيحوّل تكليف **TechNova Solutions – Ubuntu Linux** إلى لاب عملي قابل للتنفيذ داخل GitHub Codespaces بأقل استخدام للواجهة الرسومية: افتح **Explorer** عشان تشوف الملفات، وافتح **Terminal** عشان تنفّذ الأوامر. هو **سقالة تعلّم** تساعد الفريق يخطّط وينفّذ ويوثّق؛ مش سكربت إعداد كامل، ومش تقرير بنتائج جاهزة.
-
-نفّذ الأوامر بعد ما تتأكد إنك فاهم تأثيرها، وسجّل الناتج الحقيقي من بيئتك. ممنوع نسخ نتائج أو screenshots من أمثلة الدليل باعتبارها دليل تنفيذ.
-
-## قواعد الشغل والحدود
-
-- الفريق بحد أقصى **5 أعضاء**، ووزّعوا الأدوار: IT وHR وFinance وMarketing، مع عضو منسّق أو مراجع عند الحاجة.
-- استخدموا أسماء تدريبية تبدأ بـ `tn_`، زي `tn_ahmed` و`tn_hr`، للمستخدمين والجروبات. ما تستخدموش أسماء حسابات Codespaces الحقيقية.
-- اشتغلوا داخل مساحة المشروع، وخلو بيانات العرض في:
-
-  ```text
-  $PWD/lab/company
-  ```
-
-  والنسخ الاحتياطية في:
-
-  ```text
-  $PWD/lab/backups
-  ```
-
-  ولقطات الشاشة وملفات الدليل في:
-
-  ```text
-  $PWD/evidence
-  ```
-
-- ما تستخدموش `chmod 777`. صمّموا صلاحيات واضحة بأقل امتيازات لازمة، وراجعوا النتيجة بـ `ls -l` و`namei -l`.
-- ما تشغّلوش أوامر حذف أو تغيير ملكية على مسارات خارج اللاب قبل مراجعتها. جرّبوا `pwd` و`printf '%s\n' "$PWD"` في بداية الجلسة.
-- المطلوب بيئة Ubuntu شغّالة فعلًا. الـ Codespace مناسب للتدريب، لكن اسألوا المدرّس هل مطلوب Ubuntu VM كاملة؛ لأن الـ container ممكن ما يكونش فيه `systemd` أو كل خدمات نظام التشغيل.
-
-## تشغيل اللاب من جذر الـ workspace
-
-من الـ Terminal داخل جذر المستودع:
+## 1. الفحص ثم الإعداد
 
 ```bash
 pwd
-printf '%s\n' "$PWD"
-mkdir -p lab/company lab/backups evidence
-```
-
-لو `pwd` مش جايب جذر الـ workspace، اعمل `cd` للمسار الصحيح قبل أي أمر. لا تفترض أن فتح مجلد في Explorer معناه أن الـ Terminal واقف فيه.
-
-## خريطة المراحل
-
-1. **مرحلة 0 — تجهيز آمن وتقسيم أدوار:** تأكيد الجذر، إنشاء مجلدات العرض، وتوزيع مهام الفريق.
-2. **مرحلة 1 — المستخدمون والجروبات:** إنشاء حسابات وجروبات التدريب، وإسناد كل حساب للدور المناسب.
-3. **مرحلة 2 — هيكل الشركة والملفات:** إنشاء أقسام ومجلدات وملفات ممثلة، ثم تنفيذ copy/move/rename/delete داخل `lab/company`.
-4. **مرحلة 3 — الملكية والصلاحيات:** تطبيق `chmod` و`chown` و`chgrp`، ثم اختبار الوصول بحسابات التدريب.
-5. **مرحلة 4 — البحث والـ backup:** استخدام `find` و`grep`، إنشاء backup مضغوط، واسترجاع ملف مفقود بطريقة موثقة.
-6. **مرحلة 5 — معلومات النظام والمراقبة:** توثيق المستخدمين، العمليات، المساحة، وأحجام المجلدات.
-7. **مرحلة 6 — التحديات والمراجعة:** حل السيناريوهات المطلوبة وتشغيل Bash automation كـ bonus فقط إن كان الفريق فاهمه.
-8. **مرحلة 7 — التقرير والعرض الشفهي:** تجهيز الأدلة، التقرير القصير، وعرض كل عضو أوامره وقراراته.
-
----
-
-## المرحلة 0: التخطيط والتجهيز
-
-### تقسيم مقترح
-
-اكتبوا الأسماء الفعلية في التقرير، واتفقوا على مسؤول لكل جزء:
-
-| الدور | مسؤوليات مقترحة |
-|---|---|
-| IT | الجروبات، الصلاحيات، اختبارات الوصول، troubleshooting |
-| HR | بيانات وملفات HR التدريبية واختبار عزلها |
-| Finance | ملفات Finance ونسختها الاحتياطية |
-| Marketing | ملفات Marketing وعمليات البحث/التنظيم |
-| منسّق/مراجع | تجميع الأدلة، مراجعة الأوامر، العرض النهائي |
-
-ده تقسيم مسؤوليات، مش معناه إن عضو واحد ينفّذ كل حاجة؛ كل عضو لازم يفهم ويقدر يشرح أوامر الجزء بتاعه.
-
-### إثبات البيئة
-
-احتفظوا بناتج أو لقطة للآتي، مع إخفاء أي أسرار أو tokens:
-
-```bash
 cat /etc/os-release
-id
-pwd
+bash scripts/check-env.sh
+bash scripts/setup-company.sh --dry-run
+bash tests/run-tests.sh
+sudo bash scripts/setup-company.sh
 ```
 
-سجّلوا: اسم التوزيعة، هل أنتم داخل container، اسم المستخدم الحالي، ومسار workspace. ما تحطوش كلمات مرور في التقرير.
+الـsetup يعمل من أي working directory لأنه يحسب جذر الريبو من موضع السكربت. أسماء الأقسام والحسابات والـUID/GID في `config/team.conf`، وهي إعدادات موثوقة تُقرأ كـBash، وليست مدخلات عامة من الإنترنت. لا تعدّل IDs بعد إنشاء حسابات وملفات دون خطة migration.
 
----
+راجع [وحدة الحسابات](modules/users_AR.md) و[وحدة الملفات](modules/files_AR.md). إعادة setup لا يفترض أن تمسح ملفاتك أو تكتب فوق محتوى demo موجود، لكنها تعيد تطبيق سياسة الصلاحيات، وتنتج backup جديدًا. هي ليست transaction كاملة: لو توقفت مرحلة، قد تكون المراحل السابقة نُفّذت؛ أصلح الخطأ وأعد التشغيل.
 
-## المرحلة 1: المستخدمون والجروبات
-
-الهدف هو تمثيل أدوار IT وHR وFinance وMarketing بحسابات تدريب، وليس إنشاء هويات Codespaces جديدة.
-
-### تخطيط الأسماء
-
-مثال قابل للتعديل، وليس قائمة إلزامية كاملة:
-
-```text
-جروبات: tn_it  tn_hr  tn_finance  tn_marketing
-حسابات: tn_ahmed  tn_sara  tn_omar  tn_mona
-```
-
-اختاروا mapping واضحًا بين الحساب والدور وسجلوه في التقرير. كل اسم مستخدم/جروب تدريبي يبدأ بـ `tn_` لتقليل احتمال لمس حساب حقيقي.
-
-### أوامر ممثلة — نفّذ بعد المراجعة
-
-الأوامر دي أمثلة صغيرة للفهم، ومقصود إنها ما تكونش setup script مكتمل. نفّذ كل أمر منفصلًا وراجع الـ output:
+## 2. تأكيد الهوية والهيكل
 
 ```bash
-sudo groupadd tn_finance
-sudo useradd -m -s /bin/bash tn_omar
-sudo usermod -aG tn_finance tn_omar
-```
-
-- `groupadd` ينشئ جروبًا؛ لو الجروب موجود، راجع بدل ما تكرر الإنشاء.
-- `useradd -m` ينشئ home directory، و`-s` يحدد shell.
-- `usermod -aG` يضيف supplementary group؛ حرف `-a` مهم عشان ما يمسحش الجروبات الإضافية الحالية.
-- استخدم `getent group tn_finance` و`id tn_omar` للتحقق.
-
-الحسابات الجديدة غالبًا ما يبقاش لها كلمة مرور صالحة، وبالتالي لا تقدر تعمل login عادي بكلمة مرور إلا بعد إعدادها حسب سياسة المعمل. ده لا يمنع اختبارها بـ `sudo -u` من حسابك الإداري. الحساب المقفول بكلمة مرور ممكن يظل قابلًا للتشغيل كهوية تدريب عبر `sudo -u`؛ ما تعتبرش ده فتحًا لتسجيل دخول SSH.
-
-مثال اختبار هوية بدون تغيير جلسة الـ Terminal:
-
-```bash
-sudo -u tn_omar -- id
-sudo -u tn_omar -- sh -c 'printf "user=%s\n" "$USER"; pwd'
-```
-
-لو `sudo` أو إنشاء حسابات غير مسموح في Codespace، سجّل الخطأ الحقيقي واسأل المدرّس بدل ما تتحايل أو تنفذ على جهاز مختلف.
-
-### ملاحظة الجلسات والعضوية
-
-بعد تغيير group membership، الجلسة الحالية ممكن ما تشوفش العضوية الجديدة. افتح جلسة login جديدة لهوية الموظف أو شغّل الأمر بـ `sudo -u` عشان يبدأ بالعضوية المسجلة. مجرد فتح Terminal جديدة في VS Code مش ضمان لتحديث جروبات حساب `vscode` نفسه. افهم الفرق بين:
-
-```bash
-id tn_omar
-sudo -u tn_omar -- id
-sudo -u tn_omar -- sg tn_finance -c 'id'
-# داخل shell الموظف: newgrp tn_finance يفتح shell جديد؛ اخرج منه بـ exit
-```
-
-`sg` و`newgrp` يغيّرا الجروب الفعّال داخل سياق جديد؛ أما `usermod -aG` فيعدّل العضويات المسجلة للحساب. وثّق أي فرق ظهر عندك.
-
----
-
-## المرحلة 2: هيكل الشركة والملفات
-
-صمّموا هيكلًا بسيطًا داخل `lab/company`، مثلًا:
-
-```text
-lab/company/
-├── it/
-├── hr/
-├── finance/
-├── marketing/
-└── shared/
-```
-
-أنشئوا ملفات تدريبية غير حساسة، مثل `readme.txt` و`budget-draft.txt` و`employees-demo.csv`. لا تضعوا بيانات شخصية حقيقية أو أسرارًا.
-
-أوامر ممثلة آمنة نسبيًا داخل مسار اللاب:
-
-```bash
-mkdir -p lab/company/{it,hr,finance,marketing,shared}
-printf '%s\n' 'demo finance note' > lab/company/finance/budget-draft.txt
-cp lab/company/finance/budget-draft.txt lab/company/shared/budget-copy.txt
-mv lab/company/shared/budget-copy.txt lab/company/shared/budget-renamed.txt
-```
-
-قبل `rm`، اعرضوا المسار والمحتوى، ثم احذفوا ملفًا تجريبيًا غير مهم فقط:
-
-```bash
-printf '%s\n' lab/company/shared/budget-renamed.txt
-ls -l lab/company/shared/budget-renamed.txt
-rm -- lab/company/shared/budget-renamed.txt
-```
-
-وثّقوا الفرق بين **copy** (الأصل يظل موجودًا)، و**move** (نقل/إعادة تسمية حسب المسار)، و**delete** (لا تعتمدوا على إمكانية الاسترجاع من filesystem).
-
----
-
-## المرحلة 3: الملكية والصلاحيات واختبار الأدوار
-
-### فكّروا في نموذج الوصول قبل الأوامر
-
-لكل مجلد/ملف قرروا:
-
-1. مين الـ owner؟
-2. إيه الـ group؟
-3. مين يحتاج read، ومين يحتاج write، ومين يحتاج execute على المجلد؟
-4. هل `others` لازم يكونوا ممنوعين؟
-5. هل صلاحية المرور على المجلدات الأب تسمح بالوصول فعلًا؟
-
-في المجلد، `x` معناها traversal/search، مش تشغيل ملف. المستخدم ممكن يكون عنده صلاحية ملف لكن يتمنع بسبب مجلد أب.
-
-### أوامر ممثلة
-
-الأرقام هنا مثال محدود؛ اختاروا mode مناسبًا للسياسة واختبروه:
-
-```bash
-sudo chown tn_omar:tn_finance lab/company/finance/budget-draft.txt
-sudo chgrp tn_finance lab/company/finance
-sudo chmod 750 lab/company/finance
-sudo chmod 640 lab/company/finance/budget-draft.txt
-ls -ld lab/company/finance
-ls -l lab/company/finance/budget-draft.txt
-```
-
-- `chown user:group path` يغيّر الاثنين.
-- `chgrp group path` يغيّر الجروب فقط.
-- `chmod` يضبط read/write/execute للـ owner/group/others.
-- لا تستخدموا `chmod 777` كحل؛ لو الاختبار فشل، شخّصوا السبب.
-
-### اختبار الوصول بحسابات التدريب
-
-اختبروا قراءة وكتابة الملف المتوقع، ثم جرّبوا حسابًا من دور غير مصرح له. استخدموا `sudo -u`، وسجّلوا **الأمر والنتيجة الفعلية**:
-
-```bash
-sudo -u tn_omar -- cat lab/company/finance/budget-draft.txt
-sudo -u tn_omar -- sh -c 'printf "%s\n" "approved demo line" >> lab/company/finance/budget-draft.txt'
-sudo -u tn_mona -- cat lab/company/finance/budget-draft.txt
-```
-
-الأسماء دي أمثلة؛ استبدلوها بحساباتكم. لو الاختبار غير المصرح به نجح، لا تكتفوا بتغيير mode عشوائي: راجعوا `id user`، group membership، owner/group، وكل directory parent.
-
-### تشخيص parent directories بـ `namei`
-
-```bash
-namei -l lab/company/finance/budget-draft.txt
-```
-
-اقرأوا كل جزء من المسار. وجود صلاحية قراءة على الملف وحده لا يضمن الوصول لو حساب الاختبار لا يملك `x` على أحد المجلدات الأب. افحصوا كمان:
-
-```bash
-id tn_mona
+id tn_ahmed_eid
+id tn_yasmin_ragab
+id tn_yasmin_hassan
+id tn_mariam_mostafa
+id tn_mostafa_ahmed
+getent group tn_staff
 getent group tn_finance
+sudo find lab/company -maxdepth 3 -type f -print
 ```
 
-### تحدي الموظف الجديد
+`id user` يستعلم عن عضويات الحساب المسجلة. `runuser -u user -- command` يشغّل عملية جديدة بهوية التدريب، فلا تعتمد على جروبات shell قديمة. `useradd -m` ينشئ home و`-s /bin/bash` يحدد shell. كلمة مرور مقفولة لا تعني أن root لا يستطيع تجربة الهوية بـrunuser.
 
-اكتبوا سيناريو قصير: موظف جديد اسمه مثلًا `tn_newhire` يحتاج ملفات القسم، لكن لا يحتاج ملفات Finance السرية. طبّقوا أقل عضوية وصلاحيات لازمة، ثم اختبروا:
-
-- الوصول المسموح.
-- الرفض المتوقع.
-- هل يستطيع إنشاء/تعديل ملف في المكان المطلوب فقط؟
-- هل الصلاحية بسبب group صحيحة، ولا بسبب `others` بالخطأ؟
-
-غيّروا حالة واحدة في كل مرة، وسجّلوا قبل/بعد (`id`, `ls -l`, `namei -l`).
-
-### تحدي الملف السري غير المصرح به
-
-أنشئوا ملفًا تدريبيًا باسم واضح مثل `confidential-demo.txt` بدون بيانات حقيقية. حدّدوا الحساب المسموح له، واختبروا حسابًا غير مصرح له. المطلوب هو إثبات **المنع** في الناتج (`Permission denied` أو ما يناسب الحالة)، مش مجرد إخفاء الملف في Explorer.
-
----
-
-## المرحلة 4: `find` و`grep` والنسخ الاحتياطي والاسترجاع
-
-### البحث
-
-نفّذوا البحث داخل `lab/company` فقط:
+شغّل العرض الخاص بالعمليات الأساسية:
 
 ```bash
-find lab/company -type f -name '*.txt' -print
-find lab/company -type f -size +10k -print
+sudo bash scripts/file-operations.sh
 ```
 
-استخدموا `grep` على ملفات demo غير حساسة:
+هذا العرض يستعمل scratch تجريبيًا: copy يترك الأصل، move يغير مكان الملف، rename يغير اسمه، وdelete يزيل ملف العرض فقط. احذر من `rm`؛ لا يوجد ضمان استرجاع بدون backup.
+
+## 3. الملكية والصلاحيات
 
 ```bash
-grep -RIn --include='*.txt' 'demo' lab/company
+sudo ls -ld lab/company/finance lab/company/finance/confidential
+sudo ls -l lab/company/finance/confidential/payroll-demo.txt
+namei -l "$PWD/lab/company/finance/confidential/payroll-demo.txt"
+sudo bash scripts/verify-permissions.sh
 ```
 
-اشرحوا معنى `-R`/`-r`، و`-I` لو استخدمتموه، وفرق البحث عن اسم الملف (`find`) عن محتوى الملف (`grep`). انتبهوا إن recursive search داخل ملفات كبيرة أو binary ممكن ينتج ضوضاء.
+`chmod` يحدد bits، و`chown` يحدد المالك، و`chgrp` يحدد الجروب. `x` على directory يعني المرور والبحث، لا تشغيله. جروب Finance لا يستطيع تعديل ملف confidential؛ المجلد نفسه يمنع إنشاء/حذف/استبدال الملفات، وليس الملف وحده.
 
-### Backup لقسم Finance
-
-أنشئوا archive من مجلد Finance إلى `$PWD/lab/backups`، مع اسم فيه تاريخ/وقت حقيقي. لا تكتبوا فوق backup سابق بدون قصد:
+للعرض المباشر أمام المدرّس:
 
 ```bash
-stamp=$(date +%Y%m%d-%H%M%S)
-sudo tar -czf "$PWD/lab/backups/finance-$stamp.tar.gz" -C "$PWD/lab/company" finance
-sudo chmod 600 "$PWD/lab/backups/finance-$stamp.tar.gz"
-ls -lh "$PWD/lab/backups"
-sudo tar -tzf "$PWD/lab/backups/finance-$stamp.tar.gz"
+sudo -u tn_yasmin_hassan -- cat lab/company/finance/confidential/payroll-demo.txt
+sudo -u tn_mariam_mostafa -- cat lab/company/finance/confidential/payroll-demo.txt
 ```
 
-اشرحوا أن `tar -czf` يجمع ويضغط بـ gzip، وأن `tar -t` يستعرض المحتوى بدون فكّه. هنا `sudo` يسمح لمدير اللاب بقراءة الملفات المحمية، و`600` يحمي محتوى النسخة نفسها. ممكن تختاروا `gzip` أو `xz` في تجربة منفصلة، لكن سجّلوا الأداة والامتداد المطابق.
+الأول يفترض أن ينجح، والثاني يفترض أن يعرض Permission denied. الأمر الثاني خروجُه غير صفر **نجاحٌ لسياسة المنع**. لا تغيّر الصلاحيات كي ينجح. لا تستخدم root لاختبار المنع. راجع [وحدة الصلاحيات](modules/permissions_AR.md).
 
-### تحدي استرجاع ملف مفقود
+لو كل اختبارات الهوية فشلت، افحص المسار الأب بـ`namei -l`: وضع repo داخل home خاص `750` قد يمنع أي موظف من الوصول حتى لو ملف القسم مضبوط. الحل المناسب هو workspace تجريبي قابل للمرور مثل `/workspaces/...`، وليس فتح مجلدك الشخصي للجميع أو تنفيذ `chmod 777`.
 
-ما تعتبرش الملف مسترجعًا بمجرد وجود archive. نفّذوا السيناريو على **نسخة demo**:
-
-1. تأكدوا أن الملف موجود، وسجّلوا `sha256sum` لو مناسب.
-2. أنشئوا backup قبل الحذف.
-3. احذفوا ملفًا غير حساس داخل `lab/company`.
-4. اعرضوا archive بـ `tar -tzf`.
-5. استخرجوا إلى مجلد استرجاع مؤقت مثل `lab/recovery-demo`، وليس مباشرة فوق البيانات، ثم قارنوا المحتوى والملكية.
-
-مثال استخراج موجّه:
+## 4. البحث والنسخ والاسترجاع
 
 ```bash
-mkdir -p lab/recovery-demo
-sudo tar -xzf lab/backups/FINANCE_ARCHIVE_NAME.tar.gz -C lab/recovery-demo
-sudo find lab/recovery-demo -type f -print
+sudo find lab/company -type f -name '*.txt' -print
+sudo grep -RIni --include='*.txt' 'demo' lab/company
+sudo bash scripts/backup-company.sh --finance
+sudo bash scripts/challenges.sh lost-file
+sudo bash scripts/challenges.sh finance-backup
 ```
 
-استبدلوا `FINANCE_ARCHIVE_NAME.tar.gz` بالاسم الحقيقي؛ لا تضعوا اسمًا وهميًا في التقرير النهائي.
+`find` يبحث وفق اسم أو metadata، بينما `grep` يبحث في المحتوى. فحص `tar -tzf` يثبت إمكانية listing، لكنه وحده ليس اختبار restore. تحدي Finance يفك نسخة **مولدة داخل اللاب** في scratch خاص ويقارن المحتوى، دون حذف budget الأصلي أو استخراج archive غير موثوق فوق النظام.
 
----
+ملفات الـbackup وchecksum للمدير فقط. لتفقد archive استخدم الاسم الفعلي المطبوع، ولا تنسخ placeholder إلى التقرير. النسخة الموجودة بجوار الشركة ليست off-site backup. راجع [وحدة البحث والنسخ](modules/backup_AR.md).
 
-## المرحلة 5: معلومات النظام والمراقبة
-
-نفّذوا مجموعة أوامر مناسبة وسجّلوا وقت التنفيذ والمسار:
+## 5. التحديات الخمسة
 
 ```bash
-who
-w
-ps aux --sort=-%mem | head
-ps -ef | head
-df -h .
-du -sh lab/company lab/backups
-du -h --max-depth=1 lab/company | sort -h
+sudo bash scripts/challenges.sh all
 ```
 
-ملاحظات مهمة:
+يمكن تشغيل كل سيناريو مستقلًا: `newhire` يضيف `tn_newhire` إلى Marketing ويثبت حقه في قسمه ومنعه من Finance. `confidential` يختبر السماح والرفض. `lost-file` يصنع ملفًا وهميًا في مكان غلط ثم يبحث عنه وينقله لمكانه. `finance-backup` ينشئ archive ويفحصه ويختبر استعادة نسخة demo. `disk-usage` يعرض ترتيب أحجام directories.
 
-- `who` و`w` ممكن يطلعوا فاضيين في Codespaces؛ الـ code terminals مش بالضرورة sessions تقليدية مسجلة في utmp.
-- `ps` في container يشوف عمليات الـ container، مش كل عمليات الـ host أو جهازك الشخصي.
-- `df` يصف مساحة filesystem، و`du` يحسب المساحة المستخدمة من مسارات محددة؛ النتائج مش لازم تتطابق.
-- تحديد أكبر مجلد يكون بمقارنة `du`، مش بحجم الاسم في Explorer. احتفظوا بأمر الفرز ونتيجته الحقيقية.
+## 6. المراقبة والاختبارات
 
-لو أردتم معلومات إضافية، استخدموا أوامر متاحة فعلًا عندكم مثل `uname -a` و`free -h`، وسجّلوا إن كانت أدوات معينة غير مثبتة. لا تفترضوا وجود `systemctl`؛ في container قد لا يعمل `systemd` أصلًا.
-
----
-
-## المرحلة 6: تحديات المراجعة وBash bonus
-
-### قائمة التحديات الإلزامية
-
-- موظف جديد: حساب جديد، group مناسب، أقل صلاحيات، واختبارات نجاح/فشل.
-- ملف confidential: الحساب المسموح يقرأ، والحساب غير المصرح به يُمنع.
-- ملف مفقود: backup سابق، حذف demo، فحص archive، استخراج واستعادة.
-- Finance backup: archive مضغوط يمكن فحص محتواه.
-- أكبر مجلدات: ناتج `du` مرتب مع تفسير الفرق بين `du` و`df`.
-
-### Bonus: Bash automation
-
-الـ bonus (حتى 5 درجات حسب التكليف) يكون **اختياريًا**. لو كتبتم script ينشئ users/groups/directories/files/permissions ويجهز backup، لازم:
-
-- تشغّلوه فقط بعد مراجعته في بيئة التدريب.
-- تشرحوا كل جزء، خصوصًا `sudo`, quoting, exit status, idempotency، ومخاطر إعادة التشغيل.
-- تختبروا حالات الفشل، وعدم وجود group/user، ومسارات بها مسافات إن كانت ضمن النطاق.
-- ما تسجلوش كلمات مرور، وما تعملوش `chmod 777`، وما تحذفوش بيانات خارج `lab/`.
-- تذكروا في التقرير اسم السكربت، طريقة تشغيله، وما الذي لم يؤتمته.
-
-الدليل ده لا يقدّم script إعداد كامل؛ المطلوب من الفريق أن يبنيه ويفهمه فقط لو اختار الـ bonus.
-
----
-
-## المرحلة 7: التوثيق والعرض الشفهي
-
-### الأدلة المطلوبة
-
-احفظوا في `evidence/` لقطات أو ملفات نصية قصيرة بأسماء مفهومة، مثل:
-
-```text
-evidence/01-environment.txt
-evidence/02-users-groups.txt
-evidence/03-permissions-allowed.txt
-evidence/04-permissions-denied.txt
-evidence/05-backup-listing.txt
-evidence/06-system-info.txt
+```bash
+sudo bash scripts/monitor-system.sh
+sudo bash tests/run-tests.sh --integration
 ```
 
-الاسم مجرد اقتراح. كل دليل لازم يوضح التاريخ/الوقت عند الحاجة، الأمر الذي شُغّل، والنتيجة الحقيقية. لا ترفعوا passwords أو secrets أو بيانات أشخاص.
+`df` يقيس مساحة filesystem، و`du` يجمع استخدام المسارات؛ ليس مطلوبًا تطابقهما. `who/w` قد لا يظهران أي login في container. لا تختلق مستخدمين متصلين. المراقبة تعرض أعمدة آمنة من `ps` دون command-line arguments قد تحمل tokens. راجع [وحدة المراقبة والاختبارات](modules/monitoring_AR.md).
 
-لقطة الشاشة المفيدة تُظهر Terminal والأمر والـ output والمسار، من غير معلومات سرية. Explorer مفيد لتوضيح بنية الملفات، لكن لا تعتمدوا عليه وحده لإثبات owner/group أو mode؛ استخدموا أوامر Linux.
+الاختبار العادي لا يعمل provisioning. `--integration` ينفّذ setup والتحديات فعليًا؛ شغّله فقط في Ubuntu تجريبي. GitHub Actions بيئة اختبار مستقلة؛ نجاح sandbox ليس تصريحًا بأن build Codespaces جُرّب.
 
-### العرض الفردي
+## 7. تقسيم المناقشة الفردية
 
-كل عضو يجهّز شرحًا قصيرًا يشمل:
+أحمد عيد يشرح `groupadd/useradd/usermod` وUID/GID وسبب عدم استخدام كلمات مرور ثابتة. ياسمين رجب تعرض الفرق بين copy وmove وrename، وحدود حذف scratch. ياسمين حسن تشرح `2770/2750/660/640` وتعمل اختبار قبول ورفض بـsudo -u. مريم مصطفى تشرح `find/grep/tar/gzip/sha256sum` وتعرض restore. مصطفى أحمد يشرح `ps/df/du/who` ويشغّل الاختبارات.
 
-1. دوره والجزء الذي نفذه.
-2. أمرين أو ثلاثة يقدر يشرح flags بتاعتهم.
-3. اختبار نجاح واختبار رفض، أو backup/restore لو ده دوره.
-4. مشكلة حقيقية ظهرت وكيف شخّصها (`id`, `namei -l`, `ls -l`, أو غيرها).
-5. تغيير صغير مباشر أمام المدرّس، لو طلب، مع التأكد أنه داخل demo data.
+كل عضو يراجع الجزء **ويشغّله بنفسه**. التقرير المرفق يوثّق جلسة اختبار في بيئة تجريبية، ولا يغني عن مراجعة الفريق أو يثبت تنفيذ كل عضو وفهمه للأوامر؛ يجب تسجيل جلسة التدريب الفعلية قبل العرض.
 
-المسموح استخدام AI للمساعدة، لكن كل عضو لازم يفهم الأوامر ويقدر يعدّلها ويشرح مخاطرها. لا تعرضوا نصًا مولدًا على أنه تنفيذ فعلي.
+## 8. التسليم
 
----
+استخدموا [توثيق الأوامر](COMMAND_LOG_AR.md) كمرجع شرح، و[التقرير الفعلي](REPORT_AR.md) لمعرفة ما اختُبر في هذه المهمة، و[قالب التقرير](REPORT_TEMPLATE_AR.md) لنتائج جلسة الفريق. احفظوا screenshots حقيقية من بيئتكم وسجّلوا وقتها وأوامرها. افحصوا الأدلة للأسرار قبل الرفع؛ Git لا يحفظ حسابات Linux والملكية والـpermissions كاملة.
 
-## Codespaces: الاستمرارية وإعادة البناء
-
-- إيقاف/بدء الـ Codespace عادة يحافظ على ملفات workspace مثل `/workspaces/...`، لكن تحققوا من بيئتكم بدل الاعتماد على الافتراض.
-- **Rebuild container** ممكن يرجّع نظام التشغيل داخل container لحالة جديدة؛ المستخدمون والجروبات التي أنشأتموها قد تحتاج إعادة إنشاء.
-- ملفات المشروع قد تظل موجودة، لكن owner/group الرقميين ممكن ما يطابقوش الحسابات الجديدة. راجعوا `ls -ln` و`getent passwd` و`getent group`، وصححوا الملكية داخل `lab/` فقط إذا لزم.
-- لا تعتبروا استمرار الملفات دليلًا على استمرار حسابات Linux. سجّلوا في التقرير هل نفذتم داخل نفس الحاوية أم بعد rebuild.
-- المستخدمون هنا **هويات تدريبية** لا SSH/Codespaces identities. لا تحاولوا استخدامها لتسجيل الدخول إلى حساب Codespaces الحقيقي.
-
-## Checklist قبل التسليم
-
-- [ ] الفريق وأدواره وأسماء `tn_` موثّقة.
-- [ ] تم تأكيد Ubuntu/الـ container والمسار.
-- [ ] المستخدمون والجروبات المطلوبة موجودة أو تم توثيق أي منع.
-- [ ] هيكل `lab/company` وبيانات demo موجودة.
-- [ ] تم شرح copy/move/rename/delete.
-- [ ] owner/group/mode موثّقة، من غير `chmod 777`.
-- [ ] تم اختبار وصول مسموح ووصول مرفوض باستخدام `sudo -u`.
-- [ ] تم استخدام `namei -l` لتشخيص traversal عند الحاجة.
-- [ ] `find` و`grep` موثّقان.
-- [ ] Finance backup مضغوط ومحتواه قابل للفحص.
-- [ ] تحدي استرجاع الملف موثّق بدون اختلاق نتيجة.
-- [ ] `who`/`w`/`ps`/`df`/`du` نوقشت مع حدود container.
-- [ ] الأدلة في `evidence/` ولا تحتوي أسرارًا.
-- [ ] كل عضو قادر على العرض والت troubleshooting.
-- [ ] التقرير يفرّق بوضوح بين المطلوب، المنفذ، والمشكلات.
+المطلوب بيئة شغّالة وأوامر موثقة وأدلة وتقرير قصير؛ سكربت البونص يجب أن يعمل وأن تكونوا قادرين على شرحه وتعديله وقت المناقشة. تأكدوا مع الدكتورة هل Ubuntu container مقبول أم VM كاملة لازمة.

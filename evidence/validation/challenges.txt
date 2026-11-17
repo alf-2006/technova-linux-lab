@@ -1,0 +1,57 @@
+[INFO] FIND_TEXT_FILES_ROOT=/workspaces/technova-linux-lab/lab/company
+/workspaces/technova-linux-lab/lab/company/it/reports/inventory-demo.txt
+/workspaces/technova-linux-lab/lab/company/it/readme.txt
+/workspaces/technova-linux-lab/lab/company/hr/readme.txt
+/workspaces/technova-linux-lab/lab/company/finance/confidential/payroll-demo.txt
+/workspaces/technova-linux-lab/lab/company/finance/readme.txt
+/workspaces/technova-linux-lab/lab/company/marketing/reports/campaign-demo.txt
+/workspaces/technova-linux-lab/lab/company/marketing/reports/lost-file-demo-1794950663-11796.txt
+/workspaces/technova-linux-lab/lab/company/marketing/reports/lost-file-demo-1794950236-7377.txt
+/workspaces/technova-linux-lab/lab/company/marketing/reports/lost-file-demo-1794950392-10300.txt
+/workspaces/technova-linux-lab/lab/company/marketing/reports/lost-file-demo-1794950432-10776.txt
+/workspaces/technova-linux-lab/lab/company/marketing/reports/lost-file-demo-1794950684-14259.txt
+/workspaces/technova-linux-lab/lab/company/marketing/readme.txt
+/workspaces/technova-linux-lab/lab/company/shared/welcome.txt
+[INFO] GREP_DEMO_TEXT_ROOT=/workspaces/technova-linux-lab/lab/company
+/workspaces/technova-linux-lab/lab/company/it/reports/inventory-demo.txt:1:SYNTHETIC DEMO INVENTORY: laptops=12; monitors=18; status=sample.
+/workspaces/technova-linux-lab/lab/company/finance/confidential/payroll-demo.txt:1:SYNTHETIC DEMO ONLY - no real payroll or personal data.
+/workspaces/technova-linux-lab/lab/company/marketing/reports/campaign-demo.txt:1:SYNTHETIC DEMO CAMPAIGN: spring-launch; channel=internal; status=draft.
+[INFO] FIND_GREP_STATUS=PASS
+[INFO] NEW_HIRE_EXISTING=validated username=tn_newhire uid=24106
+[INFO] NEWHIRE_MARKETING_WRITE=PASS path=/workspaces/technova-linux-lab/lab/company/marketing/reports/.challenge-newhire-1794950727-14451.txt
+[INFO] NEWHIRE_FINANCE_READ=DENIED_EXPECTED
+[INFO] CONFIDENTIAL_ALLOWED_READ user=tn_yasmin_hassan
+SYNTHETIC DEMO ONLY - no real payroll or personal data.
+[INFO] CONFIDENTIAL_UNAUTHORIZED_READ=DENIED_EXPECTED user=tn_mariam_mostafa
+[INFO] CONFIDENTIAL_UNAUTHORIZED_WRITE=DENIED_EXPECTED user=tn_mariam_mostafa
+[INFO] LOST_FILE_STAGED=/workspaces/technova-linux-lab/lab/company/shared/lost-file-demo-1794950727-14451.txt
+[INFO] LOST_FILE_FOUND=/workspaces/technova-linux-lab/lab/company/shared/lost-file-demo-1794950727-14451.txt
+[INFO] LOST_FILE_RELOCATED=/workspaces/technova-linux-lab/lab/company/marketing/reports/lost-file-demo-1794950727-14451.txt content=cmp-pass mode=640
+[INFO] ARCHIVE_PATH=/workspaces/technova-linux-lab/lab/backups/finance-20261117-212527-iYSLvQ.tar.gz
+[INFO] CHECKSUM_PATH=/workspaces/technova-linux-lab/lab/backups/finance-20261117-212527-iYSLvQ.tar.gz.sha256
+[INFO] Verified compressed archive and checksum: /workspaces/technova-linux-lab/lab/backups/finance-20261117-212527-iYSLvQ.tar.gz
+ARCHIVE_PATH=/workspaces/technova-linux-lab/lab/backups/finance-20261117-212527-iYSLvQ.tar.gz
+CHECKSUM_PATH=/workspaces/technova-linux-lab/lab/backups/finance-20261117-212527-iYSLvQ.tar.gz.sha256
+[INFO] FINANCE_ARCHIVE_CHECKSUM=PASS archive=/workspaces/technova-linux-lab/lab/backups/finance-20261117-212527-iYSLvQ.tar.gz
+b6303e0398a6aa4ce5b3584e26244ae14ab7b8553b5afd74b852f0e7bab0cca3  /workspaces/technova-linux-lab/lab/.finance-recovery.4lD5Xg/finance/reports/budget-demo.csv
+b6303e0398a6aa4ce5b3584e26244ae14ab7b8553b5afd74b852f0e7bab0cca3  /workspaces/technova-linux-lab/lab/.finance-recovery.4lD5Xg/restored-budget-demo.csv
+[INFO] FINANCE_RESTORE_CMP=PASS restored_copy=/workspaces/technova-linux-lab/lab/.finance-recovery.4lD5Xg/restored-budget-demo.csv original_preserved=/workspaces/technova-linux-lab/lab/company/finance/reports/budget-demo.csv
+[INFO] DU_RANKING_ROOT=/workspaces/technova-linux-lab/lab/company
+4.0K	/workspaces/technova-linux-lab/lab/company/hr/reports
+4.0K	/workspaces/technova-linux-lab/lab/company/shared/file-operations-demo
+8.0K	/workspaces/technova-linux-lab/lab/company/finance/reports
+8.0K	/workspaces/technova-linux-lab/lab/company/it/confidential
+8.0K	/workspaces/technova-linux-lab/lab/company/it/reports
+8.0K	/workspaces/technova-linux-lab/lab/company/marketing/confidential
+12K	/workspaces/technova-linux-lab/lab/company/finance/confidential
+12K	/workspaces/technova-linux-lab/lab/company/hr/confidential
+12K	/workspaces/technova-linux-lab/lab/company/shared
+24K	/workspaces/technova-linux-lab/lab/company/hr
+24K	/workspaces/technova-linux-lab/lab/company/it
+28K	/workspaces/technova-linux-lab/lab/company/finance
+36K	/workspaces/technova-linux-lab/lab/company/marketing/reports
+52K	/workspaces/technova-linux-lab/lab/company/marketing
+144K	/workspaces/technova-linux-lab/lab/company
+[INFO] DU_BACKUPS_ROOT=/workspaces/technova-linux-lab/lab/backups
+132K	/workspaces/technova-linux-lab/lab/backups
+[INFO] CHALLENGE_RESULT=PASS selected=all

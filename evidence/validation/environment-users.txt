@@ -1,0 +1,30 @@
+2026-11-17T21:20:32+00:00
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+/workspaces/technova-linux-lab
+f: /workspaces/technova-linux-lab
+drwxr-xr-x root   root   /
+drwxr-xr-x ubuntu ubuntu workspaces
+drwxr-xr-x ubuntu ubuntu technova-linux-lab
+uid=24101(tn_ahmed_eid) gid=24000(tn_staff) groups=24000(tn_staff),24001(tn_it)
+uid=24102(tn_yasmin_ragab) gid=24000(tn_staff) groups=24000(tn_staff),24002(tn_hr)
+uid=24103(tn_yasmin_hassan) gid=24000(tn_staff) groups=24000(tn_staff),24003(tn_finance)
+uid=24104(tn_mariam_mostafa) gid=24000(tn_staff) groups=24000(tn_staff),24004(tn_marketing)
+uid=24105(tn_mostafa_ahmed) gid=24000(tn_staff) groups=24000(tn_staff),24001(tn_it)
+uid=24106(tn_newhire) gid=24000(tn_staff) groups=24000(tn_staff),24004(tn_marketing)
+tn_staff:x:24000:
+tn_it:x:24001:tn_ahmed_eid,tn_mostafa_ahmed
+tn_hr:x:24002:tn_yasmin_ragab
+tn_finance:x:24003:tn_yasmin_hassan
+tn_marketing:x:24004:tn_mariam_mostafa,tn_newhire

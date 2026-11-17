@@ -1,0 +1,140 @@
+[INFO] running create-users.sh
+[INFO] preserving existing group tn_staff (24000)
+[INFO] preserving existing group tn_it (24001)
+[INFO] preserving existing group tn_hr (24002)
+[INFO] preserving existing group tn_finance (24003)
+[INFO] preserving existing group tn_marketing (24004)
+[INFO] preserving existing user tn_ahmed_eid (24101)
+[INFO] preserving existing user tn_yasmin_ragab (24102)
+[INFO] preserving existing user tn_yasmin_hassan (24103)
+[INFO] preserving existing user tn_mariam_mostafa (24104)
+[INFO] preserving existing user tn_mostafa_ahmed (24105)
+[INFO] fixed-ID users, groups, and safe lab marker are ready
+[INFO] running create-files.sh
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/it/readme.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/hr/readme.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/finance/readme.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/marketing/readme.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/finance/reports/budget-demo.csv
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/finance/confidential/payroll-demo.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/hr/confidential/employees-demo.csv
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/it/reports/inventory-demo.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/marketing/reports/campaign-demo.txt
+[INFO] preserve existing file: /workspaces/technova-linux-lab/lab/company/shared/welcome.txt
+[INFO] copy: /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.scratch.JIhloE/source.txt -> /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.scratch.JIhloE/copied.txt
+[INFO] rename: /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.scratch.JIhloE/copied.txt -> /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.scratch.JIhloE/renamed.txt
+[INFO] relocate: /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.scratch.JIhloE/renamed.txt -> /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.relocated.NGnjuq
+[INFO] delete: /workspaces/technova-linux-lab/lab/company/shared/file-operations-demo/.relocated.NGnjuq
+[INFO] file operations completed; private scratch will be removed
+[INFO] company file layout ready: /workspaces/technova-linux-lab/lab/company
+[INFO] running set-permissions.sh
+Permissions applied safely under /workspaces/technova-linux-lab/lab/company.
+[INFO] running verify-permissions.sh
+PASS: tn_ahmed_eid own department readable
+PASS: tn_ahmed_eid own department searchable
+PASS: tn_ahmed_eid own reports writable
+PASS: tn_ahmed_eid can create a report test file
+PASS: tn_ahmed_eid report file inherits tn_it via setgid
+PASS: tn_ahmed_eid denied other department hr
+PASS: tn_ahmed_eid denied other department finance
+PASS: tn_ahmed_eid denied other department marketing
+PASS: tn_ahmed_eid reads own confidential file
+PASS: tn_ahmed_eid cannot write own confidential file
+PASS: tn_ahmed_eid cannot delete own confidential file
+PASS: tn_ahmed_eid cannot create replacement in confidential
+PASS: tn_ahmed_eid cannot replace confidential directory through its parent
+PASS: tn_ahmed_eid denied confidential file in hr
+PASS: tn_ahmed_eid denied confidential file in finance
+PASS: tn_ahmed_eid denied confidential file in marketing
+PASS: tn_ahmed_eid can create a shared test file
+PASS: tn_ahmed_eid can read the shared test file
+PASS: tn_ahmed_eid shared file inherits tn_staff via setgid
+PASS: tn_ahmed_eid denied private backup listing
+PASS: tn_yasmin_ragab own department readable
+PASS: tn_yasmin_ragab own department searchable
+PASS: tn_yasmin_ragab own reports writable
+PASS: tn_yasmin_ragab can create a report test file
+PASS: tn_yasmin_ragab report file inherits tn_hr via setgid
+PASS: tn_yasmin_ragab denied other department it
+PASS: tn_yasmin_ragab denied other department finance
+PASS: tn_yasmin_ragab denied other department marketing
+PASS: tn_yasmin_ragab reads own confidential file
+PASS: tn_yasmin_ragab cannot write own confidential file
+PASS: tn_yasmin_ragab cannot delete own confidential file
+PASS: tn_yasmin_ragab cannot create replacement in confidential
+PASS: tn_yasmin_ragab cannot replace confidential directory through its parent
+PASS: tn_yasmin_ragab denied confidential file in it
+PASS: tn_yasmin_ragab denied confidential file in finance
+PASS: tn_yasmin_ragab denied confidential file in marketing
+PASS: tn_yasmin_ragab can create a shared test file
+PASS: tn_yasmin_ragab can read the shared test file
+PASS: tn_yasmin_ragab shared file inherits tn_staff via setgid
+PASS: tn_yasmin_ragab denied private backup listing
+PASS: tn_yasmin_hassan own department readable
+PASS: tn_yasmin_hassan own department searchable
+PASS: tn_yasmin_hassan own reports writable
+PASS: tn_yasmin_hassan can create a report test file
+PASS: tn_yasmin_hassan report file inherits tn_finance via setgid
+PASS: tn_yasmin_hassan denied other department it
+PASS: tn_yasmin_hassan denied other department hr
+PASS: tn_yasmin_hassan denied other department marketing
+PASS: tn_yasmin_hassan reads own confidential file
+PASS: tn_yasmin_hassan cannot write own confidential file
+PASS: tn_yasmin_hassan cannot delete own confidential file
+PASS: tn_yasmin_hassan cannot create replacement in confidential
+PASS: tn_yasmin_hassan cannot replace confidential directory through its parent
+PASS: tn_yasmin_hassan denied confidential file in it
+PASS: tn_yasmin_hassan denied confidential file in hr
+PASS: tn_yasmin_hassan denied confidential file in marketing
+PASS: tn_yasmin_hassan can create a shared test file
+PASS: tn_yasmin_hassan can read the shared test file
+PASS: tn_yasmin_hassan shared file inherits tn_staff via setgid
+PASS: tn_yasmin_hassan denied private backup listing
+PASS: tn_mariam_mostafa own department readable
+PASS: tn_mariam_mostafa own department searchable
+PASS: tn_mariam_mostafa own reports writable
+PASS: tn_mariam_mostafa can create a report test file
+PASS: tn_mariam_mostafa report file inherits tn_marketing via setgid
+PASS: tn_mariam_mostafa denied other department it
+PASS: tn_mariam_mostafa denied other department hr
+PASS: tn_mariam_mostafa denied other department finance
+PASS: tn_mariam_mostafa reads own confidential file
+PASS: tn_mariam_mostafa cannot write own confidential file
+PASS: tn_mariam_mostafa cannot delete own confidential file
+PASS: tn_mariam_mostafa cannot create replacement in confidential
+PASS: tn_mariam_mostafa cannot replace confidential directory through its parent
+PASS: tn_mariam_mostafa denied confidential file in it
+PASS: tn_mariam_mostafa denied confidential file in hr
+PASS: tn_mariam_mostafa denied confidential file in finance
+PASS: tn_mariam_mostafa can create a shared test file
+PASS: tn_mariam_mostafa can read the shared test file
+PASS: tn_mariam_mostafa shared file inherits tn_staff via setgid
+PASS: tn_mariam_mostafa denied private backup listing
+PASS: tn_mostafa_ahmed own department readable
+PASS: tn_mostafa_ahmed own department searchable
+PASS: tn_mostafa_ahmed own reports writable
+PASS: tn_mostafa_ahmed can create a report test file
+PASS: tn_mostafa_ahmed report file inherits tn_it via setgid
+PASS: tn_mostafa_ahmed denied other department hr
+PASS: tn_mostafa_ahmed denied other department finance
+PASS: tn_mostafa_ahmed denied other department marketing
+PASS: tn_mostafa_ahmed reads own confidential file
+PASS: tn_mostafa_ahmed cannot write own confidential file
+PASS: tn_mostafa_ahmed cannot delete own confidential file
+PASS: tn_mostafa_ahmed cannot create replacement in confidential
+PASS: tn_mostafa_ahmed cannot replace confidential directory through its parent
+PASS: tn_mostafa_ahmed denied confidential file in hr
+PASS: tn_mostafa_ahmed denied confidential file in finance
+PASS: tn_mostafa_ahmed denied confidential file in marketing
+PASS: tn_mostafa_ahmed can create a shared test file
+PASS: tn_mostafa_ahmed can read the shared test file
+PASS: tn_mostafa_ahmed shared file inherits tn_staff via setgid
+PASS: tn_mostafa_ahmed denied private backup listing
+Permission verification complete: PASS=100 FAIL=0 TOTAL=100
+[INFO] running backup-company.sh
+[INFO] ARCHIVE_PATH=/workspaces/technova-linux-lab/lab/backups/company-20261117-212536-qpWynb.tar.gz
+[INFO] CHECKSUM_PATH=/workspaces/technova-linux-lab/lab/backups/company-20261117-212536-qpWynb.tar.gz.sha256
+ARCHIVE_PATH=/workspaces/technova-linux-lab/lab/backups/company-20261117-212536-qpWynb.tar.gz
+CHECKSUM_PATH=/workspaces/technova-linux-lab/lab/backups/company-20261117-212536-qpWynb.tar.gz.sha256
+[INFO] Verified compressed archive and checksum: /workspaces/technova-linux-lab/lab/backups/company-20261117-212536-qpWynb.tar.gz
+[INFO] company setup completed

@@ -1,0 +1,60 @@
+
+=== Operating system ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+=== Kernel ===
+Linux 968b9f398478 6.18.38+ #1 SMP PREEMPT_DYNAMIC Thu Oct  1 05:01:56 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+=== Current identity ===
+uid=0(root) gid=0(root) groups=0(root)
+
+=== Logged-in sessions (may be empty in containers) ===
+ubuntu   pts/38       2026-11-17 21:25
+
+=== Session summary (may be empty in containers) ===
+ 21:25:27 up 19 min,  0 user,  load average: 0.18, 0.12, 0.09
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+
+=== Top processes by CPU (curated columns; command name only) ===
+   1156    1153 ubuntu   S<l   0.9  0.4 sandbox-runtime
+   1015       1 root     S<Lsl 0.6  0.6 envd
+   1277    1160 ubuntu   S<l   0.3  0.7 chromium
+   1072       2 root     I     0.3  0.0 kworker/2:2-events
+   1153       1 root     S<s   0.1  0.1 supervisord
+   4024    1156 ubuntu   S<l   0.0  0.2 node
+   1412    1306 ubuntu   S<l   0.0  0.3 chromium
+   1158    1153 ubuntu   S<l   0.0  0.0 runtime-upgrade
+    620       1 root     S<s   0.0  0.1 systemd-journal
+   1163    1153 root     S<    0.0  0.1 x11vnc
+   1155    1153 ubuntu   S<l   0.0  0.0 sandbox-process
+
+=== Memory ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.0Gi        13Gi        15Mi       575Mi        13Gi
+Swap:             0B          0B          0B
+
+=== Filesystem capacity for the repository ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        48G  9.4G   39G  20% /
+
+=== Directory usage sorted by size: /workspaces/technova-linux-lab/lab ===
+132K	/workspaces/technova-linux-lab/lab/backups
+140K	/workspaces/technova-linux-lab/lab/company
+280K	/workspaces/technova-linux-lab/lab
+
+=== Container limitations ===
+who/w can be empty because a container may not populate utmp sessions.
+ps reports processes visible in this container, not necessarily the host.
+df measures filesystem capacity while du measures selected directory usage.

@@ -1,0 +1,8 @@
+PASS: shell syntax and ShellCheck
+PASS: public --help contract
+PASS: unknown arguments return 2
+PASS: setup dry-run is non-mutating
+PASS: monitor output is curated and complete
+PASS: unsafe path and collision guards are present
+
+Summary: 6 passed, 0 failed, 0 skipped

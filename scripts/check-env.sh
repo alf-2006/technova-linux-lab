@@ -18,7 +18,8 @@ printf 'Kernel shared with container host: %s\n\n' "$(uname -r)"
 
 required=(bash sudo git useradd usermod userdel groupadd groupmod groupdel passwd
           chmod chown chgrp id getent find grep tar gzip cp mv rm stat namei
-          ps top htop free df du who w tree nano getfacl setfacl script shellcheck)
+          ps top htop free df du who w tree nano getfacl setfacl script shellcheck
+          runuser flock mktemp sha256sum cmp awk sort readlink)
 for tool in "${required[@]}"; do
     if command -v "$tool" >/dev/null 2>&1; then
         printf '[OK] %s\n' "$tool"

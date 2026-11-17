@@ -1,0 +1,33 @@
+root:tn_finance 2750 lab/company/finance
+root:tn_finance 2770 lab/company/finance/reports
+root:tn_finance 2750 lab/company/finance/confidential
+root:tn_finance 640 lab/company/finance/confidential/payroll-demo.txt
+root:root 700 lab/backups
+d 2750 root:tn_staff lab/company
+d 2750 root:tn_it lab/company/it
+d 2770 root:tn_it lab/company/it/reports
+f 660 root:tn_it lab/company/it/reports/inventory-demo.txt
+d 2750 root:tn_it lab/company/it/confidential
+f 660 root:tn_it lab/company/it/readme.txt
+d 2750 root:tn_hr lab/company/hr
+d 2770 root:tn_hr lab/company/hr/reports
+d 2750 root:tn_hr lab/company/hr/confidential
+f 640 root:tn_hr lab/company/hr/confidential/employees-demo.csv
+f 660 root:tn_hr lab/company/hr/readme.txt
+d 2750 root:tn_finance lab/company/finance
+d 2770 root:tn_finance lab/company/finance/reports
+f 660 root:tn_finance lab/company/finance/reports/budget-demo.csv
+d 2750 root:tn_finance lab/company/finance/confidential
+f 640 root:tn_finance lab/company/finance/confidential/payroll-demo.txt
+f 660 root:tn_finance lab/company/finance/readme.txt
+d 2750 root:tn_marketing lab/company/marketing
+d 2770 root:tn_marketing lab/company/marketing/reports
+f 660 root:tn_marketing lab/company/marketing/reports/campaign-demo.txt
+f 660 root:tn_marketing lab/company/marketing/reports/lost-file-demo-1794950236-7377.txt
+f 640 root:tn_staff lab/company/marketing/reports/lost-file-demo-1794950392-10300.txt
+f 640 root:tn_staff lab/company/marketing/reports/lost-file-demo-1794950432-10776.txt
+d 2750 root:tn_marketing lab/company/marketing/confidential
+f 660 root:tn_marketing lab/company/marketing/readme.txt
+d 2770 root:tn_staff lab/company/shared
+f 660 root:tn_staff lab/company/shared/welcome.txt
+d 2770 root:tn_staff lab/company/shared/file-operations-demo

@@ -24,13 +24,13 @@ sudo bash tests/run-tests.sh --integration
 
 ## الفريق وحسابات التدريب
 
-- **[أحمد عيد](https://github.com/alf-2006):** الحسابات والجروبات وتنسيق setup؛ حساب `tn_ahmed_eid` في `tn_it`.
-- **[ياسمين رجب](https://github.com/yasmine56004-stack):** هيكل الملفات وcopy/move/rename/delete؛ حساب `tn_yasmin_ragab` في `tn_hr`.
-- **[ياسمين حسن](https://github.com/yasmeenelghazawy-hash):** الملكية والصلاحيات واختبارات العزل؛ حساب `tn_yasmin_hassan` في `tn_finance`.
-- **[مريم مصطفى](https://github.com/mariammostafa123-mm):** البحث والنسخ والاسترجاع؛ حساب `tn_mariam_mostafa` في `tn_marketing`.
-- **[مصطفى أحمد](https://github.com/ItzFafa):** المراقبة والاختبارات وتجميع الأدلة؛ حساب `tn_mostafa_ahmed` في `tn_it`.
+- **[أحمد عيد](https://github.com/alf-2006):** إنشاء المستخدمين والجروبات، فحص تصادمات UID/GID، وملكية `common.sh` وتنسيق `setup-company.sh` الآمن (القفل، الترتيب، وidempotence)، مع البونص من طرف إلى طرف وتكامل/CI؛ حساب التدريب `tn_ahmed_eid` في `tn_it`.
+- **[مصطفى أحمد](https://github.com/ItzFafa):** `chown/chgrp/chmod` و`setgid` ومبدأ أقل امتياز، صلاحيات `confidential` والنسخ root-only، وعزل المستخدمين في `verify-permissions` واختبارات القبول والرفض الأمنية؛ حساب التدريب `tn_mostafa_ahmed` في `tn_it`.
+- **[ياسمين رجب](https://github.com/yasmine56004-stack):** إنشاء هيكل المجلدات والملفات وعمليات `copy/move/rename/delete`؛ حساب التدريب `tn_yasmin_ragab` في `tn_hr`.
+- **[ياسمين حسن](https://github.com/yasmeenelghazawy-hash):** مراقبة النظام (`ps/free/df/du/who/w`) وقراءة الأدلة الناتجة؛ حساب التدريب `tn_yasmin_hassan` في `tn_finance`. مسؤولية الصلاحيات السابقة موثقة الآن ضمن نطاق مصطفى أحمد.
+- **[مريم مصطفى](https://github.com/mariammostafa123-mm):** `find/grep` والنسخ الاحتياطي و`checksum` وعمليات الاستعادة؛ تتشاور مع مصطفى أحمد في سياسة حماية النسخ root-only؛ حساب التدريب `tn_mariam_mostafa` في `tn_marketing`.
 
-التقسيم هنا لدراسة أجزاء المشروع، وليس شرطًا أن يكون قسم حساب التدريب مطابقًا لمسؤولية كتابة الوحدة. كل الحسابات أعضاء `tn_staff` ولها جروب قسم واحد. تحدي التعيين يضيف `tn_newhire` إلى Marketing. الأسماء تمثل هويات تدريب محلية فقط، ولا تنشئ حسابات GitHub أو SSH.
+راجعوا [مصفوفة المهام وحدود التسليم](docs/TEAM_TASKS_AR.md) قبل الدمج. التقسيم هنا لدراسة أجزاء المشروع، وليس شرطًا أن يكون قسم حساب التدريب مطابقًا لمسؤولية كتابة الوحدة. كل الحسابات أعضاء `tn_staff` ولها جروب قسم واحد. تحدي التعيين يضيف `tn_newhire` إلى Marketing. الأسماء تمثل هويات تدريب محلية فقط، ولا تنشئ حسابات GitHub أو SSH.
 
 ## الملفات الأساسية
 

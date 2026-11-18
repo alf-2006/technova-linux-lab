@@ -97,7 +97,9 @@ sudo bash tests/run-tests.sh --integration
 
 ## 7. تقسيم المناقشة الفردية
 
-أحمد عيد يشرح `groupadd/useradd/usermod` وUID/GID وسبب عدم استخدام كلمات مرور ثابتة. ياسمين رجب تعرض الفرق بين copy وmove وrename، وحدود حذف scratch. ياسمين حسن تشرح `2770/2750/660/640` وتعمل اختبار قبول ورفض بـsudo -u. مريم مصطفى تشرح `find/grep/tar/gzip/sha256sum` وتعرض restore. مصطفى أحمد يشرح `ps/df/du/who` ويشغّل الاختبارات.
+أحمد عيد (`alf-2006`) يشرح `groupadd/useradd/usermod` وتصادمات UID/GID، ثم `common.sh` و`setup-company.sh` والقفل والترتيب وidempotence، ويقود شرح البونص من طرف إلى طرف وواجهة التكامل/CI. مصطفى أحمد (`ItzFafa`) يشرح `chown/chgrp/chmod` و`setgid` ومبدأ أقل امتياز، وصلاحيات `confidential` والنسخ root-only، ويقود اختبارات القبول والرفض وعزل المستخدمين في `verify-permissions`. ياسمين رجب (`yasmine56004-stack`) تعرض إنشاء المجلدات والملفات والفرق بين `copy` و`move` و`rename` وحدود `delete` في scratch. ياسمين حسن (`yasmeenelghazawy-hash`) تشرح `ps/free/df/du/who/w` وكيفية قراءة الأدلة دون اختلاق جلسات أو نتائج. مريم مصطفى (`mariammostafa123-mm`) تشرح `find/grep/tar/gzip/sha256sum` وتعرض الاستعادة، مع تسليم أسئلة حماية النسخ root-only إلى مصطفى أحمد.
+
+التفاصيل العملية وحدود التسليم موضحة في [مصفوفة المهام](TEAM_TASKS_AR.md)، و[تسليم الأمن](modules/security_handover_AR.md)، و[تسليم التكامل](modules/integration_handover_AR.md). لا يغيّر هذا التقسيم هويات الأقسام في `config/team.conf`؛ هو توزيع مسؤوليات مراجعة وشرح فقط.
 
 كل عضو يراجع الجزء **ويشغّله بنفسه**. التقرير المرفق يوثّق جلسة اختبار في بيئة تجريبية، ولا يغني عن مراجعة الفريق أو يثبت تنفيذ كل عضو وفهمه للأوامر؛ يجب تسجيل جلسة التدريب الفعلية قبل العرض.
 

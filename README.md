@@ -18,6 +18,10 @@ Both captures are the repository's own scripts running on Ubuntu 22.04, from thi
 
 The static suite green and the coordinator's plan: six checks pass without touching the machine, and `setup-company.sh --dry-run` prints the five modules it would run, in order, without creating anything.
 
+![The workflow on GitHub: both jobs green on Ubuntu 24.04](assets/ci.png)
+
+The same checks on GitHub Actions: `linux-lab.yml` runs the static job and then provisions identities and permissions on a disposable Ubuntu 24.04 runner, where the integration job can be root without risking a real machine.
+
 ## What it includes
 
 **Accounts and groups.** `create-users.sh` creates `tn_staff`, four department groups and five employee accounts from `config/team.conf`, with fixed GIDs and UIDs. If an ID is already taken by something else it stops instead of adopting the account, so a re-run on a used machine fails loudly rather than quietly changing ownership.
